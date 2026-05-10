@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيد يدا - واجهة المحادثات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #182C17;
+            --surface: #FDF9EC;
+            --primary-container: #2D422B;
+            --on-surface: #1C1C14;
+            --container-highest: #E5E3D6;
+        }
+
+        body {
+            background-color: var(--surface);
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .search-section { padding: 20px; }
+        .search-bar {
+            background-color: var(--primary-container);
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+        }
+        .search-bar input {
+            background: none;
+            border: none;
+            color: white;
+            width: 100%;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .filters { display: flex; gap: 10px; padding: 0 20px 20px; overflow-x: auto; }
+        .filter-btn {
+            background-color: var(--container-highest);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: bold;
+        }
+        .filter-btn.active { background-color: var(--primary); color: white; }
+
+        .chat-list { display: flex; flex-direction: column; }
+        .chat-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        /* الصورة في اليمين */
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: #E5E3D6; /* لون الدوائر من الصورة */
+            margin-left: 15px; /* مسافة يسار الصورة */
+        }
+
+        /* المحتوى في الوسط */
+        .chat-content { flex-grow: 1; text-align: right; }
+        .chat-content h3 { margin: 0; font-size: 17px; }
+        .chat-content p { margin: 5px 0 0; color: #666; font-size: 14px; }
+        
+        /* الوقت في أقصى اليسار */
+        .chat-meta { font-size: 12px; color: #999; text-align: left; }
+
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            background-color: var(--primary-container);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-section">
+        <div class="search-bar">
+            <span style="color: #E5B94F; margin-left: 10px;">🔍</span>
+            <input type="text" placeholder="ابحث عن..">
+        </div>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active">الكل</button>
+        <button class="filter-btn">قطع تم طلبها</button>
+        <button class="filter-btn">القطع المتوفرة</button>
+        <button class="filter-btn">الطلبـات</button>
+    </div>
+
+    <div class="chat-list">
+        <div class="chat-item">
+            <div class="avatar"></div>
+            <div class="chat-content">
+                <h3>خالد</h3>
+                <p>السلام عليكم، ابغى اسأل عن القطعة</p>
+            </div>
+            <div class="chat-meta">9:30 AM</div>
+        </div>
+
+        <div class="chat-item">
+            <div class="avatar"></div>
+            <div class="chat-content">
+                <h3>أم ريما</h3>
+                <p>تم استلام القطعة، يعطيك العافية</p>
+            </div>
+            <div class="chat-meta">8:45 AM</div>
+        </div>
+
+        <div class="chat-item">
+            <div class="avatar"></div>
+            <div class="chat-content">
+                <h3>أبو عبدالله</h3>
+                <p>ارسل لي موقع الاستلام</p>
+            </div>
+            <div class="chat-meta">7:20 AM</div>
+        </div>
+    </div>
+
+    <div class="fab">✎</div>
+
+</body>
+</html>
